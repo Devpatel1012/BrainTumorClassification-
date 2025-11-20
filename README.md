@@ -1,152 +1,89 @@
-BrainScan AI – Brain Tumor Classification (VGG16, Flask, Render Deployment)
+# 🧠 Brain Tumor Classification using Deep Learning
 
-BrainScan AI is a deep-learning–powered web application that classifies brain MRI scans into four categories — Meningioma, Glioma, Pituitary Tumor, and No Tumor — using a fine-tuned VGG16 convolutional neural network.
-The project includes a Flask backend for model inference and a lightweight HTML/CSS/JS frontend for real-time visualization.
 
-🚀 Live Demo:
-🔗 https://brainscan-ai-z9ur.onrender.com/
 
-📦 GitHub Repository:
-🔗 https://github.com/Devpatel1012/BrainTumorClassification-
+---
 
-⭐ Features
+## 🚀 Overview
 
-✔️ Deep learning model trained with transfer learning (VGG16)
+This project is a web application that utilizes a **Deep Learning model** to classify **Brain MRI scans** for the presence of a **Brain Tumor**. The core of the application is a **Convolutional Neural Network (CNN)** trained to distinguish between different categories, typically including **No Tumor** and various tumor types like **Glioma**, **Meningioma**, and **Pituitary Tumor**.
 
-✔️ 97% accuracy on test dataset
+The application is deployed for public access, making it a quick and accessible tool for preliminary image analysis.
 
-✔️ Clean and responsive web interface
+### 🔗 Quick Links
+| Resource | URL |
+| :--- | :--- |
+| **Live Web App** (Deployed on Render) | [https://brainscan-ai-z9ur.onrender.com/](https://brainscan-ai-z9ur.onrender.com/) |
+| **GitHub Repository** | [https://github.com/Devpatel1012/BrainTumorClassification-](https://github.com/Devpatel1012/BrainTumorClassification-) |
 
-✔️ Real-time MRI image upload & prediction
+---
 
-✔️ Hosted on Render for easy online access
+## ✨ Features
 
-✔️ Modular Flask API for integration into other apps
+* **Image Upload:** Seamless interface for uploading MRI brain scans (e.g., JPG, PNG format).
+* **Deep Learning Classification:** Uses a trained **TensorFlow/Keras CNN model** for fast and accurate tumor type prediction.
+* **User-friendly Interface:** Simple and intuitive web design built with Flask and HTML/CSS/JS.
 
-🧠 Model Details
+---
 
-Architecture: VGG16 (ImageNet pretrained)
+## 🛠️ Technologies Used
 
-Modifications: Custom dense layers + dropout
+The project is built using a modern MLOps stack for web deployment.
 
-Input: MRI brain image resized to 224×224
+| Category | Technology | Description |
+| :--- | :--- | :--- |
+| **Core Language** | **Python** | The primary programming language. |
+| **Web Framework** | **Flask** | Lightweight server-side framework for handling web requests. |
+| **Deep Learning** | **TensorFlow / Keras** | Used for building, training, and loading the CNN model. |
+| **Data Handling** | **NumPy, Pillow (PIL)** | For numerical operations and image processing. |
+| **Deployment** | **Render** | Cloud platform used for hosting and continuous deployment. |
 
-Output Classes:
+---
 
-Meningioma
+## ⚙️ Installation and Setup (Local)
 
-Glioma
+Follow these steps to run the project on your local machine.
 
-Pituitary
+### Prerequisites
 
-No Tumor
+* **Python 3.7+**
+* **pip** (Python package installer)
 
-Model file: brain_tumor_model.h5 (or your saved model path)
+### 1. Clone the repository
+git clone [https://github.com/Devpatel1012/BrainTumorClassification-.git](https://github.com/Devpatel1012/BrainTumorClassification-.git)
 
-🏗️ Project Structure
-BrainTumorClassification-/
-│
-├── static/                 # CSS, JS, images
-├── templates/              # HTML templates
-│   └── index.html
-├── model/                  # Model weights or saved model
-│   └── brain_tumor_model.h5
-├── app.py                  # Flask backend
-├── requirements.txt        # Dependencies
-├── README.md               # Project documentation
-└── ...                     # Other utils/scripts
 
-🧪 Installation & Local Setup
+### 2. Create and Activate a Virtual Environment (Recommended)
+  # On macOS/Linux
+  python3 -m venv venv
+  source venv/bin/activate
+  
+  # On Windows
+  python -m venv venv
+  venv\Scripts\activate
+  
+### 3. Install Dependencies
 
-Follow these steps to run the project locally:
-
-1️⃣ Clone the repository
-git clone https://github.com/Devpatel1012/BrainTumorClassification-.git
-cd BrainTumorClassification-
-
-2️⃣ Create a virtual environment
-python3 -m venv venv
-source venv/bin/activate   # Mac/Linux
-venv\Scripts\activate      # Windows
-
-3️⃣ Install dependencies
+Install all the required Python libraries (assuming a requirements.txt file exists):
 pip install -r requirements.txt
 
-4️⃣ Run the Flask server
-python app.py
+### 4. Run the Application
+Start the Flask server:
+python app.py  # Adjust 'app.py' if your main file has a different name
 
+The application will start running at http://127.0.0.1:5000/. Open this URL in your web browser.
 
-The app will start at:
+### 💡 Usage
+On the Deployed Application
+Navigate to the live application: https://brainscan-ai-z9ur.onrender.com/
 
-http://127.0.0.1:5000/
+Click "Choose File" to upload an MRI image of a brain scan.
 
-🌐 Deployment (Render)
+Click the "Predict" button.
 
-This project is deployed on Render Free Web Service.
+The result will be displayed, indicating the classified tumor type or if no tumor was detected.
 
-🔧 Render Setup Instructions
+### 🧑‍💻 Author
+Dev Delvadiya
 
-Create a new Web Service on Render
-
-Connect your GitHub repo
-
-Use the following settings:
-
-Runtime: Python
-
-Build Command:
-
-pip install -r requirements.txt
-
-
-Start Command:
-
-gunicorn app:app
-
-
-Add the model file inside the Git repo (Render requires it checked in)
-
-Deploy and enjoy your online inference app 🎉
-
-📸 Screenshots
-🔹 Home Page
-
-(Add screenshot here if you want later)
-
-🔹 Prediction Result
-
-(Add screenshot here too)
-
-🧩 Technologies Used
-
-Python
-
-Flask
-
-TensorFlow / Keras
-
-OpenCV
-
-NumPy
-
-Render Cloud Hosting
-
-HTML / CSS / JavaScript
-
-📚 Future Improvements
-
-Improve model accuracy with larger datasets
-
-Add Grad-CAM heatmaps for model explainability
-
-Add user login + patient history storage
-
-Add support for batch upload
-
-Convert to a full-stack dashboard using React + Flask API
-
-🙌 Author
-
-Dev Patel (Delvadiya Dev)
-AI/ML Developer & Computer Engineering Student
-📧 Feel free to connect for collabs or feedback!
+GitHub: @Devpatel1012
