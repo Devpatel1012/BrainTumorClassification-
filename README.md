@@ -73,6 +73,15 @@ python app.py  # Adjust 'app.py' if your main file has a different name
 
 The application will start running at http://127.0.0.1:5000/. Open this URL in your web browser.
 
+### 5. Run the new frontend (optional)
+A Next.js interface lives in `frontend/`. Keep the Flask server running, then in a second terminal:
+
+    cd frontend
+    npm install
+    npm run dev
+
+Open http://localhost:3000. The original page still works at http://127.0.0.1:5000/.
+
 ### 💡 Usage
 On the Deployed Application
 Navigate to the live application: https://brainscan-ai-z9ur.onrender.com/

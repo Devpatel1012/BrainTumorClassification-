@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-heading: var(--font-instrument), serif;
+  --font-body: var(--font-barlow), sans-serif;
+  --font-serif: var(--font-instrument), serif;
+  --font-sans: var(--font-barlow), sans-serif;
+}
+
+@theme {
+  --animate-spotlight: spotlight 2s ease .75s 1 forwards;
+  --animate-border-beam: border-beam calc(var(--duration)*1s) infinite linear;
+
+  @keyframes spotlight {
+    0% {
+      opacity: 0;
+      transform: translate(-72%, -62%) scale(0.5);
+    }
+    100% {
+      opacity: 1;
+      transform: translate(-50%,-40%) scale(1);
+    }
+  }
+
+  @keyframes border-beam {
+    100% {
+      offset-distance: 100%;
+    }
+  }
+}
+
+:root {
+  --background: 213 45% 67%;
+  --foreground: 0 0% 100%;
+  --card: 213 45% 62%;
+  --card-foreground: 0 0% 100%;
+  --primary: 0 0% 100%;
+  --primary-foreground: 213 45% 67%;
+  --secondary: 213 45% 72%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 213 35% 60%;
+  --muted-foreground: 0 0% 100% / 0.7;
+  --accent: 213 45% 72%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 84.2% 60.2%;
+  --border: 0 0% 100% / 0.2;
+  --input: 0 0% 100% / 0.2;
+  --ring: 0 0% 100% / 0.3;
+  --radius: 9999px;
+  --glass-bg: rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.25);
+  --glass-shadow: 0 4px 30px rgba(0, 0, 0, 0.08);
+  --glass-blur: 16px;
+  --color-subtext: #F5F3FF;
+  --color-accent: #A7F3D0;
+}
+
+.text-subtext {
+  color: var(--color-subtext);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.3);
+}
+
+@layer base {
+  body {
+    @apply text-white antialiased overflow-x-hidden min-h-screen relative;
+    font-family: var(--font-barlow), sans-serif;
+  }
+  
+  /* Hide the system cursor only where the custom one can replace it */
+  @media (hover: hover) and (pointer: fine) {
+    * {
+      cursor: none !important;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+}
+
+@layer utilities {
+  .bg-theme {
+    /* Mandatory Global Background Gradient */
+    background: radial-gradient(circle at 70% 30%, #F4B8AC 0%, #8C72CB 40%, #5C9FE0 80%, #4660C8 100%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+}
+
+@layer components {
+  /* Darker glass for panels that hold text, so the brain never fights the words */
+  .glass-read {
+    background: rgba(24, 16, 74, 0.5);
+    backdrop-filter: blur(18px) saturate(1.3);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 12px 40px rgba(16, 10, 56, 0.25);
+  }
+  .glass-read--active {
+    background: rgba(24, 16, 74, 0.7);
+  }
+  .nav-glass {
+    background: rgba(24, 16, 74, 0.38);
+    backdrop-filter: blur(20px) saturate(1.4);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 8px 32px rgba(16, 10, 56, 0.18);
+  }
+  .glass-tint {
+    background-color: rgba(24, 16, 74, 0.5);
+  }
+
+  /* The brain fills a fixed band of every frame: 11.5% above center to 21.5% below.
+     These offsets keep the hero text clear of it at any window size. */
+  .hero-fold {
+    --frame-h: max(100svh, 56.25vw);
+    height: 100svh;
+  }
+  .hero-above,
+  .hero-below {
+    position: absolute;
+    inset-inline: 0;
+  }
+  .hero-above {
+    bottom: calc(50% + 0.115 * var(--frame-h) + 0.75rem);
+  }
+  .hero-below {
+    top: calc(50% + 0.215 * var(--frame-h) + 0.75rem);
+  }
+  .hero-title {
+    font-size: clamp(3rem, min(12vw, 15svh), 8.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+  .layer-map {
+    width: calc(var(--px) / 224 * min(26cqw, 9rem));
+    min-width: 8px;
+    aspect-ratio: 1;
+  }
+
+  .scan-sweep {
+    animation: scan-sweep 1.6s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+  }
+  @keyframes scan-sweep {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scan-sweep { animation: none; border: 0; }
+    .custom-cursor { transition: none; }
+  }
+
+  /* Liquid Glass — subtle variant */
+  .liquid-glass {
+    background: rgba(255, 255, 255, 0.01);
+    background-blend-mode: luminosity;
+    backdrop-filter: blur(4px);
+    border: none;
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  .liquid-glass::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.4px;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.45) 0%,
+      rgba(255, 255, 255, 0.15) 20%,
+      rgba(255, 255, 255, 0) 40%,
+      rgba(255, 255, 255, 0) 60%,
+      rgba(255, 255, 255, 0.15) 80%,
+      rgba(255, 255, 255, 0.45) 100%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Liquid Glass — strong variant (CTAs, prominent elements) */
+  .liquid-glass-strong {
+    background: rgba(255, 255, 255, 0.01);
+    background-blend-mode: luminosity;
+    backdrop-filter: blur(50px);
+    border: none;
+    box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.05),
+      inset 0 1px 1px rgba(255, 255, 255, 0.15);
+    position: relative;
+    overflow: hidden;
+  }
+  .liquid-glass-strong::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1.4px;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.5) 0%,
+      rgba(255, 255, 255, 0.2) 20%,
+      rgba(255, 255, 255, 0) 40%,
+      rgba(255, 255, 255, 0) 60%,
+      rgba(255, 255, 255, 0.2) 80%,
+      rgba(255, 255, 255, 0.5) 100%
+    );
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+/* Hide scrollbar for a cleaner premium feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
